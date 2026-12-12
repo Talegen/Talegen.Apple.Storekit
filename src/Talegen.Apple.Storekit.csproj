@@ -7,14 +7,14 @@
     <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Title>Apple App Store API Library</Title>
-    <Version>2.1.0</Version>
+    <Version>2.1.1</Version>
     <Company>Talegen, LLC</Company>
     <Description>A .NET client for the Apple App Store Server API and App Store Server Notifications V2, including JWS signature verification.</Description>
     <Copyright>Copyright (c) Talegen, LLC. All rights reserved.</Copyright>
     <PackageIcon>Assets\logo.png</PackageIcon>
     <RepositoryUrl>https://github.com/Talegen/Talegen.Apple.Storekit</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReleaseNotes>Adds .NET 10 target alongside .NET 8; fixes .NET 8 dependency support (Microsoft.Extensions.Http 10.x), package icon/readme packing, and a stray logo.ico content file. See CHANGELOG.md.</PackageReleaseNotes>
+    <PackageReleaseNotes>Updates dependencies.</PackageReleaseNotes>
     <NeutralLanguage>en</NeutralLanguage>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
@@ -35,9 +35,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.12" />
-    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+    <!-- Stay on the 10.x line: Microsoft.Extensions.* 11.x no longer supports net8.0. -->
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+    <!-- Pin the transitive dependency of Microsoft.IdentityModel.Tokens to a patched version (GHSA-jhxf-6qff-p2jg). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
   </ItemGroup>
 
   <ItemGroup>
